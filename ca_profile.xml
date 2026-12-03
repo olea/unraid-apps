@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+  <Profile>Portable sist2 archive discovery for Unraid. Maintained by Ismael Olea (ismael@olea.org). Report problems with the Unraid package in the project's GitHub issue tracker.</Profile>
+  <Icon>https://raw.githubusercontent.com/olea/unraid-sist2/main/icon.png</Icon>
+  <WebPage>https://github.com/olea/unraid-sist2</WebPage>
+</CommunityApplications>

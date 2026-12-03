@@ -1,0 +1,17 @@
+@startuml
+start
+:Open the LAN status page (A4);
+:Discover and validate read-only archive mounts and writable appdata (A2);
+:Configure one job per archive with shared OCR (A6);
+if (Removed archive or restored scan cache?) then (yes)
+  :Rebuild the shared search index using active scan files (A3);
+endif
+:Reuse ready scan indexes and run pending full scans (A3);
+:Show progress while sist2 scans and indexes (A4);
+if (All configured archives ready?) then (yes)
+  :Serve shared search with an archive filter at the same LAN URL (A4);
+else (no)
+  :Show generic failure status (A4);
+endif
+stop
+@enduml
