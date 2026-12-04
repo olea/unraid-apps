@@ -11,6 +11,8 @@ docker build --platform linux/amd64 --tag ghcr.io/olea/unraid-sist2:0.2.0 .
 python3 test/smoke.py ghcr.io/olea/unraid-sist2:0.2.0
 ```
 
+The smoke test keeps appdata in a disposable Docker volume shared by its test containers. It removes the volume after the last container stops, including when a check fails.
+
 For a local install without a public registry, export the locally built image, transfer it to Unraid, then use the manual installation steps in [README.md](README.md).
 
 ```sh

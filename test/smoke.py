@@ -6,11 +6,21 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import uuid
 from pathlib import Path
 
 
 def engine(*arguments):
     return subprocess.check_output(engine_command + list(arguments), text=True).strip()
+
+
+@contextlib.contextmanager
+def appdata_volume():
+    volume = engine("volume", "create", f"unraid-sist2-smoke-{uuid.uuid4().hex}")
+    try:
+        yield volume
+    finally:
+        engine("volume", "rm", volume)
 
 
 @contextlib.contextmanager
@@ -21,7 +31,7 @@ def container(archive, appdata, photos=None):
         "--security-opt", "no-new-privileges",
         "--publish", "127.0.0.1::4090",
         "--volume", f"{archive}:/archive:ro",
-        "--volume", f"{appdata}:/sist2-admin:rw",
+        "--mount", f"type=volume,source={appdata},target=/sist2-admin,volume-nocopy",
         *additional,
         image,
     )
@@ -82,13 +92,11 @@ def scan_date(container_id, name="archive"):
 
 image = sys.argv[1]
 engine_command = sys.argv[2:] or ["docker"]
-with tempfile.TemporaryDirectory(prefix="unraid-sist2-smoke-") as directory:
+with tempfile.TemporaryDirectory(prefix="unraid-sist2-smoke-") as directory, appdata_volume() as appdata:
     root = Path(directory)
     archive = root / "archive"
-    appdata = root / "appdata"
     photos = root / "photos"
     archive.mkdir()
-    appdata.mkdir()
     photos.mkdir()
     original = archive / "sample.txt"
     original.write_text("archivo: archivemarker\n", encoding="utf-8")
