@@ -45,4 +45,4 @@ To retry a failed initial scan after fixing the reported problem, queue a full s
 curl -fsS -X POST 'http://127.0.0.1:8080/api/job/archive/run?full=true'
 ```
 
-The wrapper and [upstream sist2 v4.2.3](https://github.com/sist2app/sist2/tree/v4.2.3) use [GPL-3.0-only](LICENSE). The [Dockerfile](Dockerfile) and [admin changes](docker/secure-admin.cjs) document how this image is built from upstream. The admin API listens on loopback and frontend launch logging omits arguments.
+The wrapper uses the [Unlicense](LICENSE). [Upstream sist2 v4.2.3](https://github.com/sist2app/sist2/tree/v4.2.3) uses GPL-3.0-only. The [Dockerfile](Dockerfile) and [admin changes](docker/secure-admin.cjs) document how this image is built from upstream. The admin API listens on loopback and frontend launch logging omits arguments.
