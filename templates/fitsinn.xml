@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>FITSInn</Name>
+  <Repository>artourkin/fitsinn-web</Repository>
+  <Registry>https://hub.docker.com/r/artourkin/fitsinn-web</Registry>
+  <Project>https://github.com/datascience/fitsinn</Project>
+  <Category>Tools:Utilities</Category>
+  <Overview>Characterize uploaded files and explore their technical metadata, distributions, and conflicts. This template installs the web UI and API gateway. Start the FITSInn backend as described in the installation guide before installing the template.</Overview>
+  <Requires>Docker Compose, the FITSInn backend running on the fitsinn_default Docker network, and the bundled Nginx configuration file. Use a trusted network because FITSInn has no login.</Requires>
+  <Icon>https://raw.githubusercontent.com/olea/unraid-apps/main/apps/fitsinn/assets/fitsinn.png</Icon>
+  <ReadMe>https://raw.githubusercontent.com/olea/unraid-apps/main/apps/fitsinn/README.md</ReadMe>
+  <Support>https://github.com/olea/unraid-apps/issues</Support>
+  <TemplateURL>https://raw.githubusercontent.com/olea/unraid-apps/main/templates/fitsinn.xml</TemplateURL>
+  <License>MIT</License>
+  <Network>fitsinn_default</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <WebUI>http://[IP]:[PORT:3000]/</WebUI>
+  <ExtraParams>--publish=127.0.0.1:8082:3000/tcp</ExtraParams>
+  <Config Name="Nginx configuration file" Target="/etc/nginx/conf.d/default.conf" Default="/mnt/user/appdata/fitsinn/stack/config/nginx.conf" Mode="ro" Description="Absolute path to the packaged config/nginx.conf file. Copy it to the server before installing the template." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fitsinn/stack/config/nginx.conf</Config>
+</Container>
