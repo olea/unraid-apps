@@ -2,13 +2,13 @@
 <Container version="2">
   <Name>sist2</Name>
   <Repository>ghcr.io/olea/unraid-sist2:0.2.0</Repository>
-  <Registry>https://github.com/olea/unraid-sist2/pkgs/container/unraid-sist2</Registry>
+  <Registry>https://github.com/olea/unraid-apps/pkgs/container/unraid-sist2</Registry>
   <Network>bridge</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <ExtraParams>--init --security-opt=no-new-privileges</ExtraParams>
-  <Support>https://github.com/olea/unraid-sist2/issues</Support>
-  <Project>https://github.com/olea/unraid-sist2</Project>
+  <Support>https://github.com/olea/unraid-apps/issues</Support>
+  <Project>https://github.com/olea/unraid-apps/tree/main/apps/sist2</Project>
   <Overview>Browse and search multiple archives in one browser interface with an archive filter, SQLite, previews, and optional OCR. Add read-only sources under /archives/. Indexing starts automatically. For trusted LAN use.</Overview>
   <Category>Tools:Utilities</Category>
   <ExtraSearchTerms>archive file search full text OCR documents photos</ExtraSearchTerms>
@@ -16,9 +16,9 @@
   <Requires>x86-64, a readable archive directory, and separate writable appdata storage</Requires>
   <License>GPL-3.0-only</License>
   <Beta>true</Beta>
-  <TemplateURL>https://raw.githubusercontent.com/olea/unraid-sist2/main/templates/sist2.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/olea/unraid-sist2/main/README.md</ReadMe>
-  <Icon>https://raw.githubusercontent.com/olea/unraid-sist2/main/icon.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/olea/unraid-apps/main/templates/sist2.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/olea/unraid-apps/main/apps/sist2/README.md</ReadMe>
+  <Icon>https://raw.githubusercontent.com/olea/unraid-apps/main/apps/sist2/icon.png</Icon>
   <WebUI>http://[IP]:[PORT:4090]/</WebUI>
   <Config Name="Archive directory" Target="/archive" Default="" Mode="ro" Description="Select the primary archive. To include other archives, use Add another Path and map each read-only at /archives/NAME." Type="Path" Display="always" Required="true" Mask="false" />
   <Config Name="Appdata" Target="/sist2-admin" Default="/mnt/user/appdata/sist2-unraid" Mode="rw" Description="Persistent search indexes, thumbnails, settings, and logs." Type="Path" Display="always" Required="true" Mask="false" />

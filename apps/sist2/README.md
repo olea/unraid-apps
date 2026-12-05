@@ -2,11 +2,11 @@
 
 Browse and search one or more archives with [sist2](https://github.com/sist2app/sist2). This package targets Unraid 7.1.4 on x86-64 and uses one container and one SQLite search interface. The archive filter selects collections by name. Each original archive is mounted read-only. Appdata stores the search index, thumbnails, and configuration.
 
-Maintainer is Ismael Olea <ismael@olea.org>. Use the [issue tracker](https://github.com/olea/unraid-sist2/issues) for package support.
+Maintainer is Ismael Olea <ismael@olea.org>. Use the [issue tracker](https://github.com/olea/unraid-apps/issues) for package support.
 
 ## Install
 
-1. In Unraid, open **Apps**, search for **sist2**, and select **Install** once the app is listed. For manual installation, add [templates/sist2.xml](templates/sist2.xml) to the Unraid flash drive at `/boot/config/plugins/dockerMan/templates-user/my-sist2.xml`, then open **Docker → Add Container** and select **sist2** under **User templates**.
+1. In Unraid, open **Apps**, search for **sist2**, and select **Install** once the app is listed. For manual installation, add [templates/sist2.xml](../../templates/sist2.xml) to the Unraid flash drive at `/boot/config/plugins/dockerMan/templates-user/my-sist2.xml`, then open **Docker → Add Container** and select **sist2** under **User templates**.
 2. Select the primary **Archive directory**. Choose an **Appdata** directory outside all archives. Keep the **Search port** at 4090 or choose a free port.
 3. For each additional share, select **Add another Path, Port, Variable, Label or Device**, choose **Path**, and enter its existing **Host Path**. Set **Container Path** to `/archives/NAME` and **Access Mode** to **Read Only**. For example, map `/mnt/user/photographs` to `/archives/photographs`. Use a unique name made of letters, digits, hyphens, or underscores, starting with a letter or digit. The primary archive uses the name `archive`.
 4. Keep **OCR languages** at `spa+eng` for Spanish first and English second across every archive. You can enter another combination of installed Tesseract codes or use `off`.
@@ -45,4 +45,4 @@ To retry a failed initial scan after fixing the reported problem, queue a full s
 curl -fsS -X POST 'http://127.0.0.1:8080/api/job/archive/run?full=true'
 ```
 
-The wrapper uses the [Unlicense](LICENSE). [Upstream sist2 v4.2.3](https://github.com/sist2app/sist2/tree/v4.2.3) uses GPL-3.0-only. The [Dockerfile](Dockerfile) and [admin changes](docker/secure-admin.cjs) document how this image is built from upstream. The admin API listens on loopback and frontend launch logging omits arguments.
+The wrapper uses the [Unlicense](../../LICENSE). [Upstream sist2 v4.2.3](https://github.com/sist2app/sist2/tree/v4.2.3) uses GPL-3.0-only. The [Dockerfile](Dockerfile) and [admin changes](docker/secure-admin.cjs) document how this image is built from upstream. The admin API listens on loopback and frontend launch logging omits arguments.

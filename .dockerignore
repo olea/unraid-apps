@@ -1,6 +1,0 @@
-**
-!Dockerfile
-!LICENSE
-!docker/
-!docker/secure-admin.cjs
-!docker/startup.cjs

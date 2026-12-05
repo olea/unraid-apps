@@ -1,0 +1,7 @@
+**
+!LICENSE
+!apps/
+!apps/sist2/
+!apps/sist2/docker/
+!apps/sist2/docker/secure-admin.cjs
+!apps/sist2/docker/startup.cjs
