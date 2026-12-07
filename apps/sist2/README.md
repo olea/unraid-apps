@@ -20,10 +20,6 @@ docker load -i /path/on/unraid/unraid-sist2-0.2.0-amd64.tar.gz
 
 The archive must contain the same versioned image name as the XML. Alternatively, build the image from this repository and transfer it with `docker save` and `docker load`. [Build and release instructions](RELEASE.md)
 
-## Upgrade from 0.1.0
-
-Edit the existing container and change its **Repository** to `ghcr.io/olea/unraid-sist2:0.2.0`. Keep the primary host archive, its `/archive` target, and appdata. Add paths as shown above. The existing `archive` index is reused when OCR settings stay the same. Change the existing **OCR languages** field to `spa+eng` to opt into bilingual OCR. Changing OCR settings triggers a full scan for each affected archive.
-
 ## Use and maintain
 
 - The search UI is for a trusted LAN. Anyone who can reach it can browse and download indexed originals. Keep the port private to the LAN. Tag changes require internal authorization.

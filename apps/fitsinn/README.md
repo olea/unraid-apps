@@ -39,8 +39,3 @@ Create a consistent ClickHouse backup or stop the stack before copying its `clic
 
 For Unraid template and packaging support, open an [issue in the shared catalog](https://github.com/olea/unraid-apps/issues). For FITSInn features and upstream support, see the [FITSInn project](https://github.com/datascience/fitsinn).
 
-## Community Apps submission
-
-Select the shared `olea/unraid-apps` repository in the [Unraid submission portal](https://ca.unraid.net/submit/new). Run **Validate** and **Scan**, then verify that the FITSInn listing shows the Compose backend prerequisite before submitting. If you added the standalone repository as a template source, use the shared repository URL for future template updates.
-
-The icon comes from upstream FITSInn and is included under the [MIT license](LICENSE).
