@@ -10,7 +10,7 @@
   <Support>https://github.com/olea/unraid-apps/issues</Support>
   <Project>https://github.com/olea/unraid-apps/tree/main/apps/sist2</Project>
   <Overview>Browse and search multiple archives in one browser interface with an archive filter, SQLite, previews, and optional OCR. Add read-only sources under /archives/. Indexing starts automatically. For trusted LAN use.</Overview>
-  <Category>Tools:Utilities</Category>
+  <Category>Media+App:Backup MediaApp:Tools MediaServer:Management</Category>
   <ExtraSearchTerms>archive file search full text OCR documents photos</ExtraSearchTerms>
   <MinVer>7.1.4</MinVer>
   <Requires>x86-64, a readable archive directory, and separate writable appdata storage</Requires>

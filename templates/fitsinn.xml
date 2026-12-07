@@ -4,7 +4,7 @@
   <Repository>artourkin/fitsinn-web</Repository>
   <Registry>https://hub.docker.com/r/artourkin/fitsinn-web</Registry>
   <Project>https://github.com/datascience/fitsinn</Project>
-  <Category>Tools:Utilities</Category>
+  <Category>Media+App:Backup MediaApp:Tools MediaServer:Management</Category>
   <Overview>Characterize uploaded files and explore their technical metadata, distributions, and conflicts. This template installs the web UI and API gateway. Start the FITSInn backend as described in the installation guide before installing the template.</Overview>
   <Requires>Docker Compose, the FITSInn backend running on the fitsinn_default Docker network, and the bundled Nginx configuration file. Use a trusted network because FITSInn has no login.</Requires>
   <Icon>https://raw.githubusercontent.com/olea/unraid-apps/main/apps/fitsinn/assets/fitsinn.png</Icon>
