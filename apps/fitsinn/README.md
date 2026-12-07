@@ -1,6 +1,6 @@
 # FITSInn for Unraid
 
-FITSInn characterizes files and lets you explore their technical metadata. This package runs the upstream images on Unraid and stores collection metadata in ClickHouse under the Unraid appdata share.
+[FITSInn](https://github.com/datascience/fitsinn) characterizes files and lets you explore their technical metadata. This package runs the upstream images on Unraid and stores collection metadata in ClickHouse under the Unraid appdata share.
 
 ## Install with Compose
 
