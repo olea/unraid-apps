@@ -8,5 +8,5 @@ COPY apps/sist2/docker/secure-admin.cjs apps/sist2/docker/startup.cjs /opt/unrai
 RUN node /opt/unraid-sist2/secure-admin.cjs /root/sist2-admin/server
 COPY LICENSE /opt/unraid-sist2/LICENSE
 
-EXPOSE 4090/tcp
+EXPOSE 4090/tcp 8080/tcp
 ENTRYPOINT ["node", "/opt/unraid-sist2/startup.cjs"]

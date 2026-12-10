@@ -11,6 +11,8 @@ const dataMount = "23 12 0:25 /appdata/sist2 /sist2-admin rw,relatime - fuse.shf
 const primary = { name: "archive", path: "/archive" };
 const photos = { name: "photos", path: "/archives/photos" };
 const archives = [primary];
+const backendPath = "/api/search_backend/default-elasticsearch";
+const backend = { backend_type: "elasticsearch", es_url: "http://elasticsearch:9200", es_index: "sist2" };
 
 test("enforces read-only originals and separate persistent storage", () => {
   validateMounts(archiveMount + "\n" + dataMount);
@@ -47,15 +49,19 @@ test("configures both archives with shared Spanish then English OCR and protecte
       return;
     }
     if (path === "/api") return { tesseract_langs: ["spa", "eng"] };
+    if (path === backendPath) return backend;
     if (path.startsWith("/api/job/")) return created.has(path) ? { scan_options: {}, index_options: {} } : null;
     assert.equal(path, frontendPath);
     return { jobs: [], auto_start: false, web_options: { tag_auth: null } };
-  }, readSettings(), [primary, photos]);
+  }, readSettings(), [primary, photos], async (files, changed) => {
+    assert.deepEqual(files, []);
+    assert.equal(changed, false);
+  });
   assert.equal(writes[0].method, "POST");
   assert.deepEqual(writes[1].data.scan_options, {
     path: "/archive", threads: 4, ocr_lang: "spa+eng", ocr_images: true, ocr_ebooks: true
   });
-  assert.equal(writes[1].data.index_options.search_backend, "default-sqlite");
+  assert.equal(writes[1].data.index_options.search_backend, "default-elasticsearch");
   assert.equal(writes[3].data.scan_options.path, photos.path);
   assert.equal(writes[3].data.scan_options.ocr_lang, "spa+eng");
   assert.equal(writes[4].data.auto_start, false);
@@ -70,7 +76,7 @@ test("rebuilds the shared catalog before publishing a changed archive list", asy
       path: name === "archive" ? primary.path : photos.path, threads: 4, ocr_lang: "spa+eng",
       ocr_images: true, ocr_ebooks: true
     },
-    index_options: { search_backend: "default-sqlite", incremental_index: true },
+    index_options: { search_backend: "default-elasticsearch", incremental_index: true },
     index_path: name + ".sist2"
   });
   for (const [before, after] of [
@@ -81,12 +87,15 @@ test("rebuilds the shared catalog before publishing a changed archive list", asy
     const api = async (path, method = "GET", body) => {
       if (path === "/api") return { tesseract_langs: ["spa", "eng"] };
       if (path.startsWith("/api/job/")) return existing(path.split("/").pop());
-      if (path === "/api/search_backend/default-sqlite") return { search_index: "search.sist2" };
+      if (path === backendPath) return backend;
       assert.equal(path, frontendPath);
       if (method === "PUT") calls.push(body.jobs);
       return { jobs: before, auto_start: false, web_options: { tag_auth: "configured" } };
     };
-    await configure(api, readSettings(), after, async files => calls.push(files));
+    await configure(api, readSettings(), after, async (files, changed) => {
+      assert.equal(changed, true);
+      calls.push(files);
+    });
     assert.deepEqual(calls, [
       after.map(item => item.name + ".sist2"),
       after.map(item => item.name)

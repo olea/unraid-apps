@@ -11,11 +11,6 @@ function replaceExactlyOnce(file, before, after) {
 
 const serverDirectory = process.argv[2];
 replaceExactlyOnce(
-  join(serverDirectory, "main.js"),
-  'server.listen(WEBSERVER_PORT, "0.0.0.0",',
-  'server.listen(WEBSERVER_PORT, "127.0.0.1",'
-);
-replaceExactlyOnce(
   join(serverDirectory, "sist2.js"),
   'logger.info(`Starting frontend ${SIST2_BINARY} ${args.join(" ")}`);',
   'logger.info(`Starting frontend ${SIST2_BINARY}`);'

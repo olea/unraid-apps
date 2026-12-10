@@ -1,16 +1,17 @@
-const { execFile, spawn } = require("node:child_process");
+const { spawn } = require("node:child_process");
 const { randomBytes } = require("node:crypto");
 const { readFileSync } = require("node:fs");
-const { mkdtemp, rename, rm, stat, writeFile } = require("node:fs/promises");
+const { stat, unlink, writeFile } = require("node:fs/promises");
 const { createServer } = require("node:http");
 const { basename, join } = require("node:path");
 const { setTimeout: delay } = require("node:timers/promises");
-const { promisify } = require("node:util");
 
 const archive = "/archive";
 const additionalArchives = "/archives/";
 const data = "/sist2-admin";
-const backend = "default-sqlite";
+const backend = "default-elasticsearch";
+const elasticsearchUrl = "http://elasticsearch:9200";
+const searchIndex = "sist2";
 const frontendPath = "/api/frontend/default";
 const searchBind = "0.0.0.0:4090";
 const adminUrl = "http://127.0.0.1:8080";
@@ -81,6 +82,7 @@ async function admin(path, method = "GET", data, allowMissing = false) {
     method,
     headers: data === undefined ? undefined : { "Content-Type": "application/json" },
     body: data === undefined ? undefined : JSON.stringify(data),
+    redirect: "error",
     signal: AbortSignal.timeout(10000)
   });
   if (allowMissing && response.status === 404) return null;
@@ -110,24 +112,54 @@ async function configureJob(api, settings, archive) {
   return job;
 }
 
-async function rebuildSearchIndex(files, searchIndex) {
-  const temporary = await mkdtemp(join(data, "search-rebuild-"));
-  const output = join(temporary, "search.sist2");
-  try {
-    await writeFile(output, "");
-    for (const file of files) {
-      await promisify(execFile)("/root/sist2", ["sqlite-index", indexFile(file), "--search-index", output]);
-    }
-    await rename(output, indexFile(searchIndex));
-  } finally {
-    await rm(temporary, { recursive: true, force: true });
+async function elasticsearch(path, method = "GET", allowMissing = false) {
+  const response = await fetch(elasticsearchUrl + path, {
+    method, redirect: "error", signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok && !(allowMissing && response.status === 404)) {
+    throw new Error("Elasticsearch returned HTTP " + response.status);
   }
+  return response;
 }
 
-async function configure(api, settings, archives, rebuild = rebuildSearchIndex) {
+function pushScanFile(file, reset) {
+  const args = ["index", indexFile(file), "--es-url=" + elasticsearchUrl, "--es-index=" + searchIndex];
+  if (reset) args.push("--force-reset");
+  return new Promise((resolve, reject) => {
+    const child = spawn("/root/sist2", args, { stdio: ["ignore", "ignore", "inherit"] });
+    child.once("error", reject);
+    child.once("close", code => {
+      if (code === 0) resolve();
+      else reject(new Error("Could not rebuild the Elasticsearch catalog."));
+    });
+  });
+}
+
+async function reconcileSearchIndex(files, membershipChanged) {
+  const marker = join(data, "elasticsearch-rebuild-pending");
+  const interrupted = await stat(marker).then(() => true, error => {
+    if (error.code === "ENOENT") return false;
+    throw error;
+  });
+  const indexPath = "/" + searchIndex;
+  if (!membershipChanged && !interrupted &&
+      (!files.length || (await elasticsearch(indexPath, "HEAD", true)).ok)) return;
+
+  await writeFile(marker, "");
+  if (!files.length) await elasticsearch(indexPath, "DELETE", true);
+  for (const [position, file] of files.entries()) await pushScanFile(file, position === 0);
+  await unlink(marker);
+}
+
+async function configure(api, settings, archives, reconcile = reconcileSearchIndex) {
   const info = await api("/api");
   if (settings.language?.split("+").some(code => !info.tesseract_langs.includes(code))) {
     throw new Error("The requested OCR language is unavailable in this image.");
+  }
+  const search = await api("/api/search_backend/" + backend);
+  if (search.backend_type !== "elasticsearch" || search.es_url !== elasticsearchUrl ||
+      search.es_index !== searchIndex || search.es_mappings || search.es_settings) {
+    throw new Error("Restore the default Elasticsearch backend settings for the companion container.");
   }
 
   const jobs = [];
@@ -137,10 +169,7 @@ async function configure(api, settings, archives, rebuild = rebuildSearchIndex) 
   const names = archives.map(archive => archive.name);
   const removed = frontend.jobs.some(name => !names.includes(name));
   const restored = jobs.some((job, index) => job.index_path && !frontend.jobs.includes(names[index]));
-  if (removed || restored) {
-    const search = await api("/api/search_backend/" + backend);
-    await rebuild(jobs.map(job => job.index_path).filter(Boolean), search.search_index);
-  }
+  await reconcile(jobs.map(job => job.index_path).filter(Boolean), removed || restored);
   if (frontend.auto_start || frontend.jobs.length !== names.length ||
       frontend.jobs.some((name, index) => name !== names[index]) ||
       frontend.web_options.search_backend !== backend || frontend.web_options.bind !== searchBind ||
@@ -200,7 +229,7 @@ function statusServer(getState) {
     const detail = phase === "failed" ? "Open the container logs in Unraid for details." :
       phase === "indexing" && Number.isSafeInteger(done) && Number.isSafeInteger(count) &&
       done >= 0 && count > 0 && done <= count ? done + " of " + count + " entries processed." :
-      "Search will open after the SQLite index is ready.";
+      "Search will open after the Elasticsearch index is ready.";
 
     const headers = {
       "Content-Type": "text/html; charset=utf-8",
@@ -219,11 +248,11 @@ function statusServer(getState) {
   });
 }
 
-async function waitForAdmin(api, signal) {
+async function waitForService(check, signal) {
   for (let attempt = 0; attempt < 30; attempt++) {
     signal.throwIfAborted();
     try {
-      await api("/api");
+      await check();
       return;
     } catch (error) {
       if (attempt === 29) throw error;
@@ -273,7 +302,14 @@ async function main() {
       server.close();
     });
 
-    await waitForAdmin(admin, signal.signal);
+    await waitForService(() => admin("/api"), signal.signal);
+    await waitForService(async () => {
+      const response = await elasticsearch("/_cluster/health?wait_for_status=yellow&timeout=5s");
+      const health = await response.json();
+      if (health.timed_out || !["yellow", "green"].includes(health.status)) {
+        throw new Error("The Elasticsearch companion is not ready.");
+      }
+    }, signal.signal);
     await configure(admin, settings, archives);
     for (;;) {
       signal.signal.throwIfAborted();

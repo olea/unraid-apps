@@ -1,17 +1,19 @@
 @startuml
 start
-:Open the LAN status page (A4);
+:Open the LAN status page on port 4090 (REQ-004);
 :Discover and validate read-only archive mounts and writable appdata (A2);
+:Start the admin server on container port 8080, mapped to LAN port 4091 (REQ-004);
+:Wait for the private Elasticsearch service (REQ-002);
 :Configure one job per archive with shared OCR (A6);
-if (Removed archive or restored scan cache?) then (yes)
-  :Rebuild the shared search index using active scan files (A3);
+if (Archive membership changed or search index needs recovery?) then (yes)
+  :Rebuild the Elasticsearch index using active scan files (A3, REQ-002);
 endif
 :Reuse ready scan indexes and run pending full scans (A3);
-:Show progress while sist2 scans and indexes (A4);
+:Show progress while sist2 scans and indexes (REQ-004);
 if (All configured archives ready?) then (yes)
-  :Serve shared search with an archive filter at the same LAN URL (A4);
+  :Serve shared search with an archive filter at the same LAN URL (REQ-004);
 else (no)
-  :Show generic failure status (A4);
+  :Show generic failure status (REQ-004);
 endif
 stop
 @enduml
