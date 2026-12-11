@@ -1,0 +1,19 @@
+@startuml
+start
+:Open the LAN status page on port 4090 (REQ-006);
+:Discover and validate the fixed archive mount, named read-only archive mounts, and writable appdata (REQ-009);
+:Start the admin server on container port 8080, mapped to LAN port 4091 (REQ-006);
+:Select the local SQLite search backend (REQ-005);
+:Configure one job per archive with shared OCR (A6);
+if (Archive membership changed or search index needs recovery?) then (yes)
+  :Rebuild the SQLite search index using active scan files (A3, REQ-005);
+endif
+:Reuse ready scan indexes and run pending full scans (A3);
+:Show progress while sist2 scans and indexes (REQ-006);
+if (All configured archives ready?) then (yes)
+  :Serve shared search with an archive filter at the same LAN URL (REQ-006);
+else (no)
+  :Show generic failure status (REQ-006);
+endif
+stop
+@enduml

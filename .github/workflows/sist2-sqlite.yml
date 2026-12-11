@@ -1,0 +1,57 @@
+name: sist2-sqlite container image
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/sist2-sqlite.yml
+      - apps/sist2-sqlite/**
+      - templates/sist2-sqlite.xml
+      - ca_profile.xml
+      - LICENSE
+  push:
+    branches: [main]
+    tags: ["sist2-sqlite-v*"]
+    paths:
+      - .github/workflows/sist2-sqlite.yml
+      - apps/sist2-sqlite/**
+      - templates/sist2-sqlite.xml
+      - ca_profile.xml
+      - LICENSE
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: node --test apps/sist2-sqlite/test/startup.test.cjs
+      - run: python3 apps/sist2-sqlite/test/template.py
+      - run: docker build --platform linux/amd64 --file apps/sist2-sqlite/Dockerfile --tag unraid-sist2-sqlite:test .
+      - run: python3 apps/sist2-sqlite/test/smoke.py unraid-sist2-sqlite:test
+
+  publish:
+    if: github.repository == 'olea/unraid-apps' && startsWith(github.ref, 'refs/tags/sist2-sqlite-v')
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Build and publish the versioned image
+        env:
+          PACKAGE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          version=${GITHUB_REF_NAME#sist2-sqlite-v}
+          image="ghcr.io/olea/unraid-sist2-sqlite:$version"
+          python3 apps/sist2-sqlite/test/template.py "$image"
+          docker build --platform linux/amd64 --file apps/sist2-sqlite/Dockerfile --tag "$image" .
+          printf '%s' "$PACKAGE_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"

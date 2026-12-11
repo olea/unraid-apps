@@ -1,0 +1,7 @@
+**
+!LICENSE
+!apps/
+!apps/sist2-sqlite/
+!apps/sist2-sqlite/docker/
+!apps/sist2-sqlite/docker/secure-admin.cjs
+!apps/sist2-sqlite/docker/startup.cjs
