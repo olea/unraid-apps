@@ -79,3 +79,11 @@ Superseded by [DEC-007](#dec-007).
 **Decision.** Use the release date in `YYYYMMDD` format as the Docker tag. Keep the variant prefix on the Git tag and validate its date against the template before building or publishing. The first date-based version is `20261211`.
 
 **Rationale.** The version identifies the release date directly. Matching the template and Git tag keeps Unraid pointed at the image that the workflow publishes. [REQ-010](REQUIREMENTS.md#req-010)
+
+## DEC-009 (2026-12-11) — Retire the Elasticsearch catalog entry after SQLite publication
+
+**Question.** When can the previous Elasticsearch catalog app and images be retired?
+
+**Decision.** Verify that the SQLite image can be pulled anonymously, then retire the legacy template and its publishing workflow. Remove the `0.2.0` and `0.3.0` GHCR image versions after their template has been removed from the public catalog source.
+
+**Rationale.** This order makes the SQLite replacement available before removing a catalog download. The 0.3.0 Git tag retains the legacy source and documentation for reference. [REQ-005](REQUIREMENTS.md#req-005)

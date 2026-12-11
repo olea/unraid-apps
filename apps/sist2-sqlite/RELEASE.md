@@ -1,6 +1,6 @@
 # Release sist2-sqlite
 
-The SQLite variant is published from the shared `olea/unraid-apps` repository. The Elasticsearch release remains available through its [0.3.0 release guide](https://github.com/olea/unraid-apps/blob/sist2-v0.3.0/apps/sist2/RELEASE.md).
+The SQLite variant is published from the shared `olea/unraid-apps` repository. The retired Elasticsearch release is documented in its [archived 0.3.0 release guide](https://github.com/olea/unraid-apps/blob/sist2-v0.3.0/apps/sist2/RELEASE.md).
 
 ## Verify the package
 
