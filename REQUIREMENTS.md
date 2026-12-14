@@ -45,3 +45,9 @@
 <a id="req-010"></a>
 
 - **REQ-010** Version SQLite images by release date using the `YYYYMMDD` format. Publish each image from its matching `sist2-sqlite-vYYYYMMDD` Git tag. [DEC-008](DECISIONS.md#dec-008)
+
+## Catalog scope
+
+<a id="req-011"></a>
+
+- **REQ-011** Exclude FITSInn and its Compose stack from the Unraid catalog. [DEC-010](DECISIONS.md#dec-010)

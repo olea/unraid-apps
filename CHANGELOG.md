@@ -18,3 +18,7 @@
 - Retired the legacy Elasticsearch entry under DEC-009 by removing `apps/sist2/`, `templates/sist2.xml`, and its publishing workflow. Updated the catalog guides and recorded DEBT-001 and DEBT-002 as obsolete. Existing Elasticsearch installations must switch to a current template and use fresh appdata to install from the catalog.
 - Deleted the retired Elasticsearch container package `ghcr.io/olea/unraid-sist2` under DEC-009. Removed `0.2.0` first, then deleted the package containing `0.3.0`. Verified package removal and confirmed the public `ghcr.io/olea/unraid-sist2-sqlite:20261211` digest. Removed the temporary maintenance branch. Only CHANGELOG.md changed in the catalog. Existing Elasticsearch installations can no longer pull their image from GHCR.
 - Updated HANDOUT.md with the project documentation map, the sist2-sqlite template and release workflow, and the recorded verification. Linked the legacy package retirement under DEC-009 and the outstanding Community Applications checks under DEBT-011. The handout and changelog were the only files changed. No breaking changes.
+
+## 2026-12-14
+
+- Retired FITSInn under REQ-011 and DEC-010. Removed `apps/fitsinn/` and `templates/fitsinn.xml`, updated README.md and HANDOUT.md, and recorded the scope and rationale in REQUIREMENTS.md and DECISIONS.md. New installations can no longer use this catalog for FITSInn. Existing deployments and stored data are unchanged.

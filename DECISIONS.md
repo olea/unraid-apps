@@ -87,3 +87,13 @@ Superseded by [DEC-007](#dec-007).
 **Decision.** Verify that the SQLite image can be pulled anonymously, then retire the legacy template and its publishing workflow. Remove the `0.2.0` and `0.3.0` GHCR image versions after their template has been removed from the public catalog source.
 
 **Rationale.** This order makes the SQLite replacement available before removing a catalog download. The 0.3.0 Git tag retains the legacy source and documentation for reference. [REQ-005](REQUIREMENTS.md#req-005)
+
+<a id="dec-010"></a>
+
+## DEC-010 (2026-12-14) — Retire FITSInn
+
+**Question.** Should the catalog keep the FITSInn gateway template?
+
+**Decision.** Remove the template and its companion packaging under [REQ-011](REQUIREMENTS.md#req-011).
+
+**Rationale.** The template installs only the gateway. Users still need a separately managed Docker Compose backend to run FITSInn.
