@@ -10,7 +10,7 @@
   <Support>https://github.com/olea/unraid-apps/issues</Support>
   <Project>https://github.com/sist2app/sist2</Project>
   <Overview>Browse and search multiple archives with local SQLite search, previews, optional OCR, and an archive filter. Add read-only sources under /archives/. Indexing starts automatically. The admin interface uses LAN port 4091 by default. Use on a trusted LAN.</Overview>
-  <Category>Media+Applications  Tools:Utilities MediaApp:Other MediaServer:Other </Category>
+  <Category>Tools:Utilities MediaApp:Other MediaApp:Photos MediaServer:Other </Category>
   <ExtraSearchTerms>archive file search full text OCR documents photos</ExtraSearchTerms>
   <MinVer>7.1.4</MinVer>
   <Requires>IMPORTANT: to add repositories you should do through «Add another Path, Port...», then choose:  «Config Type» ⇨ Path; «Name» ⇨ (the name of the archive in the Sist2 interface); «Container Path» ⇨ /archives/(name_of_the_archive_in_the_container)   «Host Path» ⇨ (full path UNRAID directory); «Acces Mode» ⇨ Read Only</Requires>
